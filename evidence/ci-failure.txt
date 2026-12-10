@@ -1,0 +1,8 @@
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:21: NotImplementedError
+
+FAILED test_batch_calculator.py::test_batch_add - NotImplementedError: Complete process_calculation for the coursework
+
+Error: Process completed with exit code 1.
