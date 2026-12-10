@@ -1,0 +1,22 @@
+name: The Calculator CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: check the repository
+        uses: actions/checkout@v4
+
+      - name: Set the Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: install any dependencies
+        run: python3 -m pip install pytest
+
+      - name: run any checks
+        run: ./scripts/check.sh
