@@ -21,3 +21,18 @@ One you have entered the first number add what symbol you would like to use to a
 Then add your final number and click enter.
 The result should be the answer to the question you have asked with decimals at the end.
 
+## cousework Extension
+
+Need to extend the calulator so that it can process CSV files.
+
+## Acceptance Criteria
+
+Four Operations, Error Handling, automated testing and docker.
+
+## Reused Maerial
+
+Original Lab Calculator along with university supplied materials.
+
+## AI use decleration
+
+N/A
