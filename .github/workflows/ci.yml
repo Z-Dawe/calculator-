@@ -20,3 +20,15 @@ jobs:
 
       - name: run any checks
         run: ./scripts/check.sh
+
+      - name: Build Docker image
+        run: docker build -t coursework-calculator .
+
+      - name: Run Docker smoke test
+        run: |
+          mkdir -p "$RUNNER_TEMP/calculator-output"
+          docker run --rm \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/data,target=/input,readonly" \
+            --mount "type=bind,source=$RUNNER_TEMP/calculator-output,target=/output" \
+            coursework-calculator /input/mixed.csv /output/mixed-results.csv
+          diff -u evidence/mixed-results.csv "$RUNNER_TEMP/calculator-output/mixed-results.csv"
